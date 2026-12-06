@@ -78,6 +78,7 @@ On these hosts the SDK reads the branch and sets `env` for you:
 Some hosts expose the branch only at build time. On these, set `env` to the host's branch variable, as in the example above:
 
 - **[Netlify](/docs/durable-execution/deploying-functions/platforms/netlify)** uses `BRANCH` ([Netlify docs](https://docs.netlify.com/configure-builds/environment-variables/#git-metadata)).
+- **[Cloudflare Workers](/docs/durable-execution/deploying-functions/platforms/cloudflare)** uses `WORKERS_CI_BRANCH` in Workers Builds ([Cloudflare docs](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#default-variables)).
 - **[Cloudflare Pages](/docs/durable-execution/deploying-functions/platforms/cloudflare)** uses `CF_PAGES_BRANCH` ([Cloudflare docs](https://developers.cloudflare.com/pages/platform/build-configuration/#environment-variables)).
 - **Railway** uses `RAILWAY_GIT_BRANCH` ([Railway docs](https://docs.railway.app/develop/variables#railway-provided-variables)).
 - **[Render](/docs/durable-execution/deploying-functions/platforms/render)** uses `RENDER_GIT_BRANCH` ([Render docs](https://render.com/docs/environment-variables#all-services)).
