@@ -64,8 +64,8 @@ serve({
 * [Astro](#framework-astro)
 * [AWS Lambda](#framework-aws-lambda)
 * [Bun](#bun-serve)
-* [Cloudflare Pages](#framework-cloudflare-pages-functions)
 * [Cloudflare Workers](#framework-cloudflare-workers)
+* [Cloudflare Pages](#framework-cloudflare-pages-functions)
 * [DigitalOcean Functions](#framework-digital-ocean-functions)
 * [ElysiaJS](#framework-elysia-js)
 * [Express](#framework-express)
@@ -158,27 +158,6 @@ Bun.serve({
 See the [Bun example](https://github.com/inngest/inngest-js/tree/main/examples/bun) for more information.
 
 
-### Framework: Cloudflare Pages Functions
-
-You can import the Inngest API server when using <a href="https://developers.cloudflare.com/pages/platform/functions/" target="_blank" rel="nofollow">Cloudflare pages functions</a>  within `/functions/api/inngest.js`:
-
-<CodeGroup>
-```ts
-import { serve } from "inngest/cloudflare";
-import { inngest } from "../../inngest/client";
-import fnA from "../../inngest/fnA"; // Your own function
-
-export const onRequest = serve({
-  client: inngest,
-  functions: [fnA],
-});
-```
-</CodeGroup>
-
-<Callout>
-  Cloudflare Pages Functions run on the Workers runtime. Enable Node.js compatibility so Inngest can use `AsyncLocalStorage` during function execution.
-</Callout>
-
 ### Framework: Cloudflare Workers
 
 You can export `"inngest/cloudflare"`'s `serve()` as your Cloudflare Worker:
@@ -201,11 +180,11 @@ export default {
 </CodeGroup>
 
 <Callout>
-  Enable Node.js compatibility so Inngest can use `AsyncLocalStorage` during function execution. Add `nodejs_compat` to your compatibility flags and use a compatibility date of `2024-09-23` or later.
+  Enable Node.js compatibility so Inngest can use `AsyncLocalStorage` during function execution. Add `compatibilityFlags: ["nodejs_compat"]` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) (with a compatibility date of `2024-09-23` or later). See the [Cloudflare deployment guide](/docs/durable-execution/deploying-functions/platforms/cloudflare) for full setup with the [`cf` CLI](https://developers.cloudflare.com/cf/).
 </Callout>
 
 <Tip>
-  To automatically pass environment variables defined with Wrangler to Inngest function handlers, use the [Cloudflare Workers bindings middleware](/docs/examples/middleware/cloudflare-workers-environment-variables).
+  To automatically pass Worker bindings and environment variables to Inngest function handlers, use the [Cloudflare Workers bindings middleware](/docs/examples/middleware/cloudflare-workers-environment-variables).
 </Tip>
 
 #### Local development with Wrangler
@@ -232,6 +211,27 @@ INNGEST_SERVE_ORIGIN = "http://localhost:8787"
 ```
 
 See an example of this in the [Hono framework example on GitHub](https://github.com/inngest/inngest-js/tree/main/examples/framework-hono).
+
+### Framework: Cloudflare Pages Functions
+
+You can import the Inngest API server when using <a href="https://developers.cloudflare.com/pages/platform/functions/" target="_blank" rel="nofollow">Cloudflare pages functions</a>  within `/functions/api/inngest.js`:
+
+<CodeGroup>
+```ts
+import { serve } from "inngest/cloudflare";
+import { inngest } from "../../inngest/client";
+import fnA from "../../inngest/fnA"; // Your own function
+
+export const onRequest = serve({
+  client: inngest,
+  functions: [fnA],
+});
+```
+</CodeGroup>
+
+<Callout>
+  Cloudflare Pages Functions run on the Workers runtime. Enable Node.js compatibility so Inngest can use `AsyncLocalStorage` during function execution.
+</Callout>
 
 ### Framework: DigitalOcean Functions
 

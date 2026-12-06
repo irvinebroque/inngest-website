@@ -357,7 +357,7 @@ export const docsRefreshOutline: DocsRefreshPage[] = [
                     href: "/docs/durable-execution/deploying-functions/platforms/netlify",
                   },
                   {
-                    title: "Cloudflare Pages",
+                    title: "Cloudflare",
                     href: "/docs/durable-execution/deploying-functions/platforms/cloudflare",
                   },
                   {
